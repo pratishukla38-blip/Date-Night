@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Invite 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffd6e8,#ffeecf);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-8px);}
+}
+
+h1{
+    color:#ff4f87;
+    font-size:2rem;
+}
+
+button{
+    border:none;
+    padding:14px 24px;
+    border-radius:20px;
+    margin:10px;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff4f87;
+    color:white;
+}
+
+.no{
+    background:#f3f3f3;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.hidden{
+    display:none;
+}
+
+.option{
+    background:#ffe3ef;
+}
+
+.disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="question1">
+        <h1>Would you like to have a date with me? 💖</h1>
+
+        <button class="yes"
+        onmouseover="this.innerText='That’s more like it 😌'"
+        onmouseout="this.innerText='Yes'"
+        onclick="showDates()">
+        Yes
+        </button>
+
+        <button class="no"
+        onmouseover="this.innerText='Not an option bitch 🤭'"
+        onmouseout="this.innerText='No'">
+        No
+        </button>
+    </div>
+
+    <div id="dates" class="hidden">
+        <h1>Pick a date 🌙</h1>
+
+        <button class="option" onclick="showTimes()">
+            Friday Night
+        </button>
+
+        <button class="option disabled">
+            Saturday Night <br>
+            Why are you not eager enough for the date 😤
+        </button>
+
+        <button class="option disabled">
+            Sunday Night <br>
+            Why are you not eager enough for the date 😤
+        </button>
+    </div>
+
+    <div id="times" class="hidden">
+        <h1>Select a time ⏰</h1>
+
+        <button class="option" onclick="showDetails()">8 PM</button>
+        <button class="option" onclick="showDetails()">9 PM</button>
+    </div>
+
+    <div id="details" class="hidden">
+        <h1>Plan our date 🍿🍝🍰</h1>
+
+        <p>Movie:</p>
+        <select>
+            <option>Rom-Com</option>
+            <option>Action</option>
+            <option>Horror</option>
+            <option>Animated</option>
+        </select>
+
+        <p>Cuisine:</p>
+        <select>
+            <option>Italian</option>
+            <option>Japanese</option>
+            <option>Indian</option>
+            <option>Mexican</option>
+        </select>
+
+        <p>Dessert:</p>
+        <select>
+            <option>Cheesecake</option>
+            <option>Brownie</option>
+            <option>Ice Cream</option>
+            <option>Tiramisu</option>
+        </select>
+
+        <br><br>
+
+        <button class="yes" onclick="confirmDate()">
+            Confirm Date 💌
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+function showDates(){
+    document.getElementById("question1").classList.add("hidden");
+    document.getElementById("dates").classList.remove("hidden");
+}
+
+function showTimes(){
+    document.getElementById("dates").classList.add("hidden");
+    document.getElementById("times").classList.remove("hidden");
+}
+
+function showDetails(){
+    document.getElementById("times").classList.add("hidden");
+    document.getElementById("details").classList.remove("hidden");
+}
+
+function confirmDate(){
+    alert("Your date is all set 💖 She’s very excited for this.");
+    alert("Love ya! 🥹");
+}
+
+</script>
+
+</body>
+</html>
