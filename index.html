@@ -3,49 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Date Invite 💌</title>
+
+<title>You Have Been Summoned 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-body{
+
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
     font-family:'Poppins',sans-serif;
-    background:linear-gradient(135deg,#ffd6e8,#ffeecf);
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ffb6d9,#ffd6ec,#ffe8c8,#fff4dc);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
     height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    overflow:hidden;
+    position:relative;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
 .container{
-    background:white;
-    padding:40px;
-    border-radius:30px;
-    text-align:center;
     width:90%;
-    max-width:500px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.15);
-    animation:float 3s ease-in-out infinite;
+    max-width:650px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 8px 40px rgba(0,0,0,0.15);
+    z-index:10;
+    position:relative;
 }
 
-@keyframes float{
-    0%,100%{transform:translateY(0px);}
-    50%{transform:translateY(-8px);}
-}
-
-h1{
+.title{
+    font-family:'Pacifico',cursive;
     color:#ff4f87;
-    font-size:2rem;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    color:#444;
+    margin-bottom:25px;
 }
 
 button{
+    padding:14px 28px;
+    margin:12px;
     border:none;
-    padding:14px 24px;
-    border-radius:20px;
-    margin:10px;
+    border-radius:30px;
     cursor:pointer;
     font-size:1rem;
     transition:0.3s;
+    font-weight:600;
+}
+
+button:hover{
+    transform:scale(1.08);
 }
 
 .yes{
@@ -54,130 +84,286 @@ button{
 }
 
 .no{
-    background:#f3f3f3;
-}
-
-button:hover{
-    transform:scale(1.08);
-}
-
-.hidden{
-    display:none;
+    background:#eee;
 }
 
 .option{
     background:#ffe3ef;
 }
 
+.hidden{
+    display:none;
+}
+
 .disabled{
-    opacity:0.5;
+    opacity:0.55;
     cursor:not-allowed;
 }
+
+select{
+    padding:12px;
+    width:85%;
+    border-radius:15px;
+    border:none;
+    margin-top:10px;
+    margin-bottom:20px;
+    font-size:1rem;
+}
+
+.quote{
+    position:absolute;
+    color:rgba(255,255,255,0.3);
+    font-size:1rem;
+    animation:floatQuote 12s linear infinite;
+    font-family:'Pacifico',cursive;
+}
+
+@keyframes floatQuote{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.4);
+    animation:floatHeart 8s linear infinite;
+    font-size:22px;
+}
+
+@keyframes floatHeart{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.summary{
+    text-align:left;
+    margin-top:20px;
+    line-height:2;
+}
+
+.finalMessage{
+    font-size:1.1rem;
+    margin-top:20px;
+    color:#444;
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="quote" style="left:5%; animation-duration:14s;">love is composed of one soul ✨</div>
+<div class="quote" style="left:25%; animation-duration:10s;">you are my favorite notification 💌</div>
+<div class="quote" style="left:65%; animation-duration:13s;">falling for you daily 🌙</div>
+<div class="quote" style="left:85%; animation-duration:11s;">you had me at hello 💖</div>
+
+<div class="heart" style="left:8%;">💖</div>
+<div class="heart" style="left:22%; animation-duration:7s;">💘</div>
+<div class="heart" style="left:48%; animation-duration:9s;">💗</div>
+<div class="heart" style="left:75%; animation-duration:6s;">💕</div>
+<div class="heart" style="left:92%; animation-duration:10s;">💞</div>
+
 <div class="container">
 
-    <div id="question1">
-        <h1>Would you like to have a date with me? 💖</h1>
+<div id="welcome">
 
-        <button class="yes"
-        onmouseover="this.innerText='That’s more like it 😌'"
-        onmouseout="this.innerText='Yes'"
-        onclick="showDates()">
-        Yes
-        </button>
+<div class="title">Welcome to the World of Love 💖</div>
 
-        <button class="no"
-        onmouseover="this.innerText='Not an option bitch 🤭'"
-        onmouseout="this.innerText='No'">
-        No
-        </button>
-    </div>
+<div class="subtitle">
+An extremely important relationship-related decision awaits you.
+</div>
 
-    <div id="dates" class="hidden">
-        <h1>Pick a date 🌙</h1>
+<h2 style="margin-bottom:20px;">
+Would you like to have a date with your girlfriend? 🌙
+</h2>
 
-        <button class="option" onclick="showTimes()">
-            Friday Night
-        </button>
+<button class="yes"
+onmouseover="this.innerText='That’s more like it 😌'"
+onmouseout="this.innerText='Yes'"
+onclick="showDates()">
+Yes
+</button>
 
-        <button class="option disabled">
-            Saturday Night <br>
-            Why are you not eager enough for the date 😤
-        </button>
+<button class="no"
+onmouseover="this.innerText='Not an option bitch 🤭'"
+onmouseout="this.innerText='No'">
+No
+</button>
 
-        <button class="option disabled">
-            Sunday Night <br>
-            Why are you not eager enough for the date 😤
-        </button>
-    </div>
+</div>
 
-    <div id="times" class="hidden">
-        <h1>Select a time ⏰</h1>
+<div id="dates" class="hidden">
 
-        <button class="option" onclick="showDetails()">8 PM</button>
-        <button class="option" onclick="showDetails()">9 PM</button>
-    </div>
+<h2>Pick a date 🌃</h2>
 
-    <div id="details" class="hidden">
-        <h1>Plan our date 🍿🍝🍰</h1>
+<button class="option" onclick="showTimes('Friday Night')">
+Friday Night
+</button>
 
-        <p>Movie:</p>
-        <select>
-            <option>Rom-Com</option>
-            <option>Action</option>
-            <option>Horror</option>
-            <option>Animated</option>
-        </select>
+<button class="option disabled">
+Saturday Night <br>
+Why are you not eager enough for the date 😤
+</button>
 
-        <p>Cuisine:</p>
-        <select>
-            <option>Italian</option>
-            <option>Japanese</option>
-            <option>Indian</option>
-            <option>Mexican</option>
-        </select>
+<button class="option disabled">
+Sunday Night <br>
+Why are you not eager enough for the date 😤
+</button>
 
-        <p>Dessert:</p>
-        <select>
-            <option>Cheesecake</option>
-            <option>Brownie</option>
-            <option>Ice Cream</option>
-            <option>Tiramisu</option>
-        </select>
+</div>
 
-        <br><br>
+<div id="times" class="hidden">
 
-        <button class="yes" onclick="confirmDate()">
-            Confirm Date 💌
-        </button>
-    </div>
+<h2>Select a Time ⏰</h2>
+
+<button class="option" onclick="setTime('8 PM')">8 PM</button>
+
+<button class="option" onclick="setTime('9 PM')">9 PM</button>
+
+</div>
+
+<div id="details" class="hidden">
+
+<h2>Build Your Dream Date 🍿🍕</h2>
+
+<p>Pick a Movie 🎬</p>
+
+<select id="movie">
+<option>Rom-Com</option>
+<option>Action</option>
+<option>Horror</option>
+<option>Sci-Fi</option>
+<option>Marvel</option>
+<option>DC</option>
+<option>Animated</option>
+<option>Thriller</option>
+<option>Comedy</option>
+<option>Interstellar</option>
+<option>Batman Trilogy</option>
+<option>Your Name</option>
+<option>La La Land</option>
+<option>Zindagi Na Milegi Dobara</option>
+<option>Yeh Jawaani Hai Deewani</option>
+<option>Shutter Island</option>
+</select>
+
+<p>Choose Food 🍔</p>
+
+<select id="food">
+<option>Pizza 🍕</option>
+<option>Burger 🍔</option>
+<option>Biryani 🍛</option>
+<option>Butter Chicken 🍗</option>
+<option>Daal Chawal 🍚</option>
+<option>Sandwich 🥪</option>
+<option>Momos 🥟</option>
+<option>Shawarma 🌯</option>
+<option>Fries 🍟</option>
+<option>Pasta 🍝</option>
+<option>Paneer Tikka 🔥</option>
+<option>Maggi 🍜</option>
+<option>Chicken Wings 🍗</option>
+<option>Tacos 🌮</option>
+<option>Chole Bhature 😮‍💨</option>
+</select>
+
+<p>Dessert 🍫</p>
+
+<select id="dessert">
+<option>Waffle 🧇</option>
+</select>
+
+<div style="font-size:0.9rem; color:#666; margin-top:-10px; margin-bottom:20px;">
+She knows you wouldn’t want anything else anyway 🤭
+</div>
+
+<button class="yes" onclick="confirmDate()">
+Confirm Date 💌
+</button>
+
+</div>
+
+<div id="summaryPage" class="hidden">
+
+<div class="title" style="font-size:2.2rem;">
+DATE CONFIRMED 💖
+</div>
+
+<div class="summary" id="summaryText"></div>
+
+<div class="finalMessage">
+Your girlfriend is extremely excited for this date 🥹✨
+<br><br>
+Hope you both have the cutest time ever 🌙💌
+</div>
+
+<br>
+
+<button class="yes" onclick="loveMessage()">
+Okay 💖
+</button>
+
+</div>
 
 </div>
 
 <script>
 
+let selectedDate="";
+let selectedTime="";
+
 function showDates(){
-    document.getElementById("question1").classList.add("hidden");
+    document.getElementById("welcome").classList.add("hidden");
     document.getElementById("dates").classList.remove("hidden");
 }
 
-function showTimes(){
+function showTimes(date){
+    selectedDate=date;
     document.getElementById("dates").classList.add("hidden");
     document.getElementById("times").classList.remove("hidden");
 }
 
-function showDetails(){
+function setTime(time){
+    selectedTime=time;
     document.getElementById("times").classList.add("hidden");
     document.getElementById("details").classList.remove("hidden");
 }
 
 function confirmDate(){
-    alert("Your date is all set 💖 She’s very excited for this.");
-    alert("Love ya! 🥹");
+
+    confetti({
+        particleCount:200,
+        spread:100,
+        origin:{y:0.6}
+    });
+
+    let movie=document.getElementById("movie").value;
+    let food=document.getElementById("food").value;
+    let dessert=document.getElementById("dessert").value;
+
+    document.getElementById("details").classList.add("hidden");
+    document.getElementById("summaryPage").classList.remove("hidden");
+
+    document.getElementById("summaryText").innerHTML=
+    `
+    🌃 <b>Date:</b> ${selectedDate}<br>
+    ⏰ <b>Time:</b> ${selectedTime}<br>
+    🎬 <b>Movie:</b> ${movie}<br>
+    🍔 <b>Food:</b> ${food}<br>
+    🧇 <b>Dessert:</b> ${dessert}<br>
+    `;
+}
+
+function loveMessage(){
+    alert("Love yaaaaa 💖");
 }
 
 </script>
